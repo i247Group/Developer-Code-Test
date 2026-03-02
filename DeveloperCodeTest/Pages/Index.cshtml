@@ -1,0 +1,70 @@
+﻿@page
+@model IndexModel
+@{
+	ViewData["Title"] = "Home page";
+}
+
+<div class="container">
+	<h1>Countries</h1>
+
+	<form method="get" class="row g-3 align-items-center mb-3">
+		<div class="col-auto">
+			<label for="region" class="col-form-label">Region</label>
+		</div>
+		<div class="col-auto">
+			<select id="region" name="Region" class="form-select">
+				@foreach (var r in Model.Regions)
+				{
+					<option value="@r" selected="@(r == Model.Region)">@r</option>
+				}
+			</select>
+		</div>
+		<div class="col-auto">
+			<button type="submit" class="btn btn-primary">Filter</button>
+		</div>
+	</form>
+
+	@if (Model.Countries == null || !Model.Countries.Any())
+	{
+		<div class="alert alert-info">No countries available.</div>
+	}
+	else
+	{
+		<div class="mb-2">Found @Model.Countries.Count countries</div>
+		<div class="table-responsive">
+			<table class="table table-sm table-striped align-middle">
+				<thead>
+					<tr>
+						<th style="width:60px">Flag</th>
+						<th>Name</th>
+						<th>Native Name</th>
+						<th>Capital</th>
+						<th>Currencies</th>
+						<th>Languages</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var c in Model.Countries.Take(10))
+					{
+						<tr>
+							<td>
+								@if (!string.IsNullOrWhiteSpace(c.FlagUrl))
+								{
+									<img src="@c.FlagUrl" alt="@c.DisplayName flag" style="width:40px;height:auto;object-fit:cover;border:1px solid #ddd;" />
+								}
+							</td>
+							<td>
+								<div>@c.DisplayName</div>
+								<div class="text-muted small">@c.Cca2</div>
+							</td>
+							<td>@(string.IsNullOrWhiteSpace(c.NativeNames) ? "-" : c.NativeNames)</td>
+							<td>@c.CapitalDisplay</td>
+							<td>@c.CurrenciesDisplay</td>
+							<td>@c.LanguagesDisplay</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+</div>

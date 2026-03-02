@@ -1,0 +1,14 @@
+@page
+@model DeveloperCodeTest.Pages.ReadmeModel
+@{
+	ViewData["Title"] = "README";
+}
+
+<div class="container">
+	<h1>README</h1>
+	<div class="card">
+		<div class="card-body">
+			@Html.Raw(Model.ReadmeHtml)
+		</div>
+	</div>
+</div>
