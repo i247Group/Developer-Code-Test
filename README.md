@@ -32,4 +32,14 @@ You can either:<br>
    &nbsp;&nbsp;&nbsp;&nbsp;or <br>
    &nbsp;&nbsp;&nbsp;&nbsp;Upload to a public git repository and email a link to the hiring manager.<br>
 
+---
+
+<b>   
+___---***
+  PLEASE DO NOT FORK THE REPOSITORY AS THIS WILL ALLOW OTHERS TO SEE YOUR SOLUTION TO THE TASK
+***---___
+</b>
+
+---
+
 Good luck.
